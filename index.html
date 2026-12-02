@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>策略终端</title>
+<style>
+  :root{--bg:var(--tg-theme-bg-color,#ffffff);--sec:var(--tg-theme-secondary-bg-color,#f1f1f1);
+  --text:var(--tg-theme-text-color,#111111);--hint:var(--tg-theme-hint-color,#8b8b8b);
+  --btn:var(--tg-theme-button-color,#2ea6ff);--btn-t:var(--tg-theme-button-text-color,#ffffff);
+  --sep:var(--tg-theme-section-separator-color,rgba(128,128,128,.22));--ok:#2e9e5b;--red:#e5484d;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;margin:0;}
+  body{font-family:-apple-system,system-ui,"Segoe UI","PingFang SC",sans-serif;background:var(--bg);color:var(--text);
+  padding:16px 14px calc(16px + env(safe-area-inset-bottom));min-height:100vh;}
+  h1{font-size:20px;font-weight:650;margin:0 0 4px;}
+  .sub{font-size:12.5px;color:var(--hint);margin:0 0 14px;}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+  .kv{background:var(--sec);border-radius:14px;padding:12px 13px;}
+  .kv .k{font-size:11.5px;color:var(--hint);}
+  .kv .v{font-size:19px;font-weight:680;margin-top:3px;font-variant-numeric:tabular-nums;letter-spacing:-.3px;}
+  .kv .v.down{color:var(--red);}
+  .cvbox{background:var(--sec);border-radius:14px;padding:12px 10px 6px;margin-bottom:12px;}
+  .cvbox .cap{font-size:11.5px;color:var(--hint);padding:0 3px 6px;}
+  canvas{width:100%;height:130px;display:block;}
+  .card{background:var(--sec);border-radius:16px;padding:14px;margin-bottom:10px;
+  display:flex;align-items:center;gap:12px;cursor:pointer;}
+  .card:active{transform:scale(.985);}
+  .card .ico{width:42px;height:42px;border-radius:12px;background:var(--btn);color:var(--btn-t);
+  display:flex;align-items:center;justify-content:center;font-size:19px;flex:none;}
+  .card .info{flex:1;min-width:0;}
+  .card .t{font-size:15.5px;font-weight:600;}
+  .card .d{font-size:12px;color:var(--hint);margin-top:2px;}
+  .card .arw{color:var(--hint);font-size:16px;flex:none;}
+  .note{font-size:11.5px;color:var(--hint);line-height:1.6;padding:6px 2px 0;}
+  .empty{color:var(--hint);text-align:center;padding:36px 0;font-size:14px;}
+  .fback{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;width:40px;height:40px;border-radius:50%;
+  border:0;background:rgba(0,0,0,.45);color:#fff;font-size:19px;display:none;align-items:center;justify-content:center;z-index:60;}
+</style>
+</head>
+<body>
+<button class="fback" id="fback">←</button>
+<h1>策略终端</h1>
+<p class="sub" id="sub">读取中…</p>
+<div id="body"><div class="empty">读取中…</div></div>
+<p class="note" id="note"></p>
+<script>
+var B=null;
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function go(u){location.href=u;}
+function load(){
+  fetch("../api/strategy",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+    if(!d||d.error){document.getElementById("body").innerHTML='<div class="empty">数据未生成：'+esc(d&&d.error)+'</div>';return;}
+    B=d;render();
+  }).catch(function(e){document.getElementById("body").innerHTML='<div class="empty">读不到数据（'+esc(e)+'）</div>';});
+}
+function render(){
+  var t=B.truth||{};
+  document.getElementById("sub").textContent="数据截止 "+esc(B.asof||t.last_date||"—")+" · 包生成 "+esc(B.generated_at||"");
+  var h='<div class="grid">'
+    +kv("组合净值倍数",t.nav_mult,"")
+    +kv("年化 CAGR",t.cagr,"")
+    +kv("最大回撤",t.mdd,"down")
+    +kv("夏普",(t.sharpe==null?"—":t.sharpe),"")
+    +'</div>';
+  h+='<div class="cvbox"><div class="cap">市值加权指数 · 月度净值（对数轴）</div><canvas id="cv"></canvas></div>';
+  h+='<div class="card" onclick="go(\'pool.html\')"><div class="ico">🪙</div><div class="info">'
+    +'<div class="t">标的池</div><div class="d">'+esc((B.pool&&B.pool.panel)||"")+' · 减半周期分层 · '+(B.pool&&B.pool.detail?B.pool.detail.length:0)+' 币</div></div><div class="arw">›</div></div>';
+  h+='<div class="card" onclick="go(\'backtest.html\')"><div class="ico">📈</div><div class="info">'
+    +'<div class="t">回测</div><div class="d">减半周期开关 · 配置寻优 · 定投</div></div><div class="arw">›</div></div>';
+  h+='<div class="card" onclick="go(\'reports.html\')"><div class="ico">📄</div><div class="info">'
+    +'<div class="t">研究报告</div><div class="d">'+(B.reports?B.reports.length:0)+' 篇 · 周期框架 / 机构覆盖 / 权力地图</div></div><div class="arw">›</div></div>';
+  document.getElementById("body").innerHTML=h;
+  document.getElementById("note").textContent="数据源："+esc(t.source||"本地面板")+"（"+(t.n_coins||"")+"币 · 状态 "+esc(t.status||"")+"）。"
+    +"以上为策略回测与筛选结果的历史复现，不是收益承诺，不构成投资建议。";
+  drawNav();
+}
+function kv(k,v,cls){return '<div class="kv"><div class="k">'+esc(k)+'</div><div class="v '+(cls||"")+'">'+esc(v==null?"—":v)+'</div></div>';}
+function drawNav(){
+  var pts=B.nav||[];if(pts.length<2)return;
+  var cv=document.getElementById("cv");if(!cv)return;
+  var dpr=window.devicePixelRatio||1,w=cv.clientWidth,hh=130;
+  cv.width=w*dpr;cv.height=hh*dpr;var g=cv.getContext("2d");g.scale(dpr,dpr);
+  var lo=1e9,hi=-1e9,vs=[];
+  for(var i=0;i<pts.length;i++){var v=Math.log(Math.max(pts[i][1],1e-6));vs.push(v);if(v<lo)lo=v;if(v>hi)hi=v;}
+  var pad=6,sp=(hi-lo)||1;
+  function X(i){return pad+(w-2*pad)*i/(pts.length-1);}
+  function Y(v){return pad+(hh-2*pad)*(1-(v-lo)/sp);}
+  // 面积
+  g.beginPath();g.moveTo(X(0),Y(vs[0]));
+  for(var i=1;i<vs.length;i++)g.lineTo(X(i),Y(vs[i]));
+  g.lineTo(X(vs.length-1),hh-pad);g.lineTo(X(0),hh-pad);g.closePath();
+  g.fillStyle="rgba(46,166,255,.14)";g.fill();
+  // 线
+  g.beginPath();g.moveTo(X(0),Y(vs[0]));
+  for(var j=1;j<vs.length;j++)g.lineTo(X(j),Y(vs[j]));
+  g.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue("--btn").trim()||"#2ea6ff";
+  g.lineWidth=1.6;g.lineJoin="round";g.stroke();
+  g.fillStyle="#8b8b8b";g.font="10px sans-serif";
+  g.fillText(pts[0][0],2,hh-1);
+  var last=pts[pts.length-1][0];g.fillText(last,w-g.measureText(last).width-2,hh-1);
+}
+try{var tg=window.Telegram&&window.Telegram.WebApp;if(tg){tg.ready&&tg.ready();tg.BackButton&&tg.BackButton.show();
+  tg.BackButton&&(tg.BackButton.onClick=function(){location.href="/";});}}catch(e){}
+(function(){var b=document.getElementById("fback");if(window.top===window){b.style.display="flex";}
+  b.onclick=function(){location.href="/";};})();
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>研究报告</title>
+<style>
+  :root{--bg:var(--tg-theme-bg-color,#ffffff);--sec:var(--tg-theme-secondary-bg-color,#f1f1f1);
+  --text:var(--tg-theme-text-color,#111111);--hint:var(--tg-theme-hint-color,#8b8b8b);
+  --btn:var(--tg-theme-button-color,#2ea6ff);--btn-t:var(--tg-theme-button-text-color,#ffffff);
+  --sep:var(--tg-theme-section-separator-color,rgba(128,128,128,.22));--ok:#2e9e5b;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;margin:0;}
+  body{font-family:-apple-system,system-ui,"Segoe UI","PingFang SC",sans-serif;background:var(--bg);color:var(--text);
+  padding:16px 14px calc(16px + env(safe-area-inset-bottom));min-height:100vh;}
+  h1{font-size:19px;font-weight:650;margin:0 0 4px;}
+  .sub{font-size:12px;color:var(--hint);margin:0 0 12px;}
+  .card{background:var(--sec);border-radius:13px;padding:12px;margin-bottom:8px;cursor:pointer;}
+  .card:active{transform:scale(.985);}
+  .card .t{font-size:14.5px;font-weight:600;}
+  .card .d{font-size:11.5px;color:var(--hint);margin-top:3px;}
+  .doc{font-size:13.5px;line-height:1.72;}
+  .doc h1,.doc h2,.doc h3{font-size:15px;margin:16px 0 6px;line-height:1.4;}
+  .doc h1{font-size:17px;}
+  .doc p{margin:8px 0;}
+  .doc ul,.doc ol{margin:8px 0;padding-left:20px;}
+  .doc li{margin:3px 0;}
+  .doc code{background:var(--sec);padding:1px 5px;border-radius:5px;font-size:12px;}
+  .doc pre{background:var(--sec);padding:10px;border-radius:10px;overflow-x:auto;font-size:11.5px;line-height:1.5;}
+  .doc pre code{background:none;padding:0;}
+  .doc table{border-collapse:collapse;font-size:12px;width:100%;margin:8px 0;}
+  .doc th,.doc td{border:1px solid var(--sep);padding:5px 7px;text-align:left;}
+  .doc blockquote{margin:8px 0;padding-left:10px;border-left:3px solid var(--btn);color:var(--hint);}
+  .doc hr{border:0;border-top:1px solid var(--sep);margin:14px 0;}
+  .empty{color:var(--hint);text-align:center;padding:36px 0;font-size:14px;}
+  .fback{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;width:40px;height:40px;border-radius:50%;
+  border:0;background:rgba(0,0,0,.45);color:#fff;font-size:19px;display:none;align-items:center;justify-content:center;z-index:60;}
+</style>
+</head>
+<body>
+<button class="fback" id="fback">←</button>
+<h1 id="h1">研究报告</h1>
+<p class="sub" id="sub">读取中…</p>
+<div id="body"><div class="empty">读取中…</div></div>
+<script>
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function kb(n){return n>1024?(Math.round(n/1024)+" KB"):(n+" B");}
+function load(){
+  fetch("../api/strategy",{cache:"no-store"}).then(function(r){return r.json();}).then(function(B){
+    if(!B||B.error){document.getElementById("body").innerHTML='<div class="empty">数据未生成</div>';return;}
+    var h="";
+    (B.reports||[]).forEach(function(r){
+      h+='<div class="card" onclick="openDoc(\''+esc(r.name)+'\')"><div class="t">'+esc(r.title)+'</div>'
+        +'<div class="d">'+esc(r.grp)+' · '+esc(r.name)+' · '+kb(r.size)+'</div></div>';
+    });
+    document.getElementById("sub").textContent=(B.reports||[]).length+" 篇 · 点开在页内阅读";
+    document.getElementById("body").innerHTML=h||'<div class="empty">没有报告</div>';
+  }).catch(function(e){document.getElementById("body").innerHTML='<div class="empty">读不到数据（'+esc(e)+'）</div>';});
+}
+function openDoc(name){
+  document.getElementById("body").innerHTML='<div class="empty">读取中…</div>';
+  fetch("../api/strategy/doc?name="+encodeURIComponent(name),{cache:"no-store"})
+    .then(function(r){return r.json();}).then(function(d){
+      if(!d||d.error){document.getElementById("body").innerHTML='<div class="empty">'+esc(d&&d.error)+'</div>';return;}
+      document.getElementById("h1").textContent=name.replace(/\.md$/,"");
+      document.getElementById("sub").textContent="点左上角返回列表";
+      document.getElementById("body").innerHTML='<div class="doc">'+md(d.text||"")+'</div>';
+      window.scrollTo(0,0);
+    }).catch(function(e){document.getElementById("body").innerHTML='<div class="empty">'+esc(e)+'</div>';});
+}
+// —— 极简 Markdown 渲染（零依赖：标题/列表/表格/代码/引用/粗体/行内码/链接/分隔线）——
+function md(src){
+  if(!src)return "";
+  var lines=String(src).replace(/\r\n/g,"\n").split("\n"),out=[],inPre=false,buf=[],tbl=null;
+  function flush(){if(buf.length){out.push("<p>"+inl(buf.join(" "))+"</p>");buf=[];}}
+  function flushTbl(){
+    if(!tbl)return;var h='<table>';
+    tbl.rows.forEach(function(r,i){
+      h+='<tr>'+r.map(function(c){return '<'+(i===0?'th':'td')+'>'+inl(c)+'</'+(i===0?'th':'td')+'>';}).join('')+'</tr>';});
+    out.push(h+'</table>');tbl=null;
+  }
+  for(var i=0;i<lines.length;i++){
+    var l=lines[i];
+    if(/^```/.test(l)){flush();flushTbl();if(!inPre){inPre=true;out.push("<pre><code>");}else{out.push("</code></pre>");inPre=false;}continue;}
+    if(inPre){out.push(esc(l)+"\n");continue;}
+    if(/^\s*\|.*\|\s*$/.test(l)){
+      flush();
+      var cells=l.replace(/^\s*\|/,"").replace(/\|\s*$/,"").split("|").map(function(c){return c.trim();});
+      if(!tbl){tbl={rows:[cells]};}else if(!/^[\s:|-]+$/.test(l)){tbl.rows.push(cells);}
+      continue;
+    }
+    flushTbl();
+    var m;
+    if(m=l.match(/^(#{1,6})\s+(.*)$/)){flush();var lv=m[1].length;out.push("<h"+lv+">"+inl(m[2])+"</h"+lv+">");continue;}
+    if(/^\s*(---|\*\*\*|___)\s*$/.test(l)){flush();out.push("<hr>");continue;}
+    if(m=l.match(/^\s*>\s?(.*)$/)){flush();out.push("<blockquote>"+inl(m[1])+"</blockquote>");continue;}
+    if(m=l.match(/^\s*[-*+]\s+(.*)$/)){flush();out.push("<ul><li>"+inl(m[1])+"</li></ul>");continue;}
+    if(m=l.match(/^\s*\d+[.)]\s+(.*)$/)){flush();out.push("<ol><li>"+inl(m[1])+"</li></ol>");continue;}
+    if(/^\s*$/.test(l)){flush();continue;}
+    buf.push(l.trim());
+  }
+  flush();flushTbl();
+  // 相邻 li 合并进同一个 ul/ol
+  return out.join("").replace(/<\/ul><ul>/g,"").replace(/<\/ol><ol>/g,"");
+}
+function inl(s){
+  var t=esc(s);
+  t=t.replace(/`([^`]+)`/g,"<code>$1</code>");
+  t=t.replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>");
+  t=t.replace(/(^|[^*])\*([^*]+)\*/g,"$1<i>$2</i>");
+  t=t.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+  return t;
+}
+try{var tg=window.Telegram&&window.Telegram.WebApp;if(tg){tg.ready&&tg.ready();tg.BackButton&&tg.BackButton.show();
+  tg.BackButton&&(tg.BackButton.onClick=function(){location.href="index.html";});}}catch(e){}
+(function(){var b=document.getElementById("fback");if(window.top===window){b.style.display="flex";}
+  b.onclick=function(){location.href="index.html";};})();
+load();
+</script>
+</body>
+</html>

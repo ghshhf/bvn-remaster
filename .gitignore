@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local process artifacts
+*.log
+*_work/
+*_backup/
+*.swf.bak
+*.xml.bak
+
+# Temp / captures / exports
+*.png.bak
+*_preview.png
+*_live*.png
+oc_face_live*.png
+
+# Editor / OS
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini

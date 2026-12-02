@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>标的池</title>
+<style>
+  :root{--bg:var(--tg-theme-bg-color,#ffffff);--sec:var(--tg-theme-secondary-bg-color,#f1f1f1);
+  --text:var(--tg-theme-text-color,#111111);--hint:var(--tg-theme-hint-color,#8b8b8b);
+  --btn:var(--tg-theme-button-color,#2ea6ff);--btn-t:var(--tg-theme-button-text-color,#ffffff);
+  --sep:var(--tg-theme-section-separator-color,rgba(128,128,128,.22));--ok:#2e9e5b;--red:#e5484d;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;margin:0;}
+  body{font-family:-apple-system,system-ui,"Segoe UI","PingFang SC",sans-serif;background:var(--bg);color:var(--text);
+  padding:16px 14px calc(16px + env(safe-area-inset-bottom));min-height:100vh;}
+  h1{font-size:19px;font-weight:650;margin:0 0 4px;}
+  .sub{font-size:12px;color:var(--hint);margin:0 0 12px;}
+  .chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px;-webkit-overflow-scrolling:touch;}
+  .chip{border:0;border-radius:20px;padding:7px 13px;background:var(--sec);color:var(--text);
+  font-size:13px;font-family:inherit;white-space:nowrap;flex:none;}
+  .chip.on{background:var(--btn);color:var(--btn-t);}
+  .row{background:var(--sec);border-radius:13px;padding:11px 12px;margin-bottom:8px;}
+  .row .hd{display:flex;align-items:baseline;gap:8px;}
+  .row .sym{font-size:15.5px;font-weight:680;letter-spacing:-.2px;}
+  .row .def{font-size:10.5px;padding:2px 7px;border-radius:20px;background:rgba(128,128,128,.16);color:var(--hint);}
+  .row .def.def-防{background:rgba(46,158,91,.16);color:var(--ok);}
+  .row .mc{margin-left:auto;font-size:11.5px;color:var(--hint);font-variant-numeric:tabular-nums;}
+  .row .cyc{display:flex;gap:10px;margin-top:6px;font-size:11.5px;color:var(--hint);font-variant-numeric:tabular-nums;}
+  .row .cyc b{color:var(--text);font-weight:600;}
+  .row .tags{margin-top:5px;font-size:11px;color:var(--hint);}
+  .empty{color:var(--hint);text-align:center;padding:36px 0;font-size:14px;}
+  .fback{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;width:40px;height:40px;border-radius:50%;
+  border:0;background:rgba(0,0,0,.45);color:#fff;font-size:19px;display:none;align-items:center;justify-content:center;z-index:60;}
+</style>
+</head>
+<body>
+<button class="fback" id="fback">←</button>
+<h1>标的池</h1>
+<p class="sub" id="sub">读取中…</p>
+<div class="chips" id="chips"></div>
+<div id="list"><div class="empty">读取中…</div></div>
+<script>
+var B=null,F="all";
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function num(v){return (v==null||v==="—")?"—":(v>=10?String(Math.round(v)):String(Math.round(v*100)/100));}
+function load(){
+  fetch("../api/strategy",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+    if(!d||d.error){document.getElementById("list").innerHTML='<div class="empty">数据未生成</div>';return;}
+    B=d;build();render();
+  }).catch(function(e){document.getElementById("list").innerHTML='<div class="empty">读不到数据（'+esc(e)+'）</div>';});
+}
+function build(){
+  var p=B.pool||{};
+  document.getElementById("sub").textContent="面板 "+esc(p.panel||"")+" · 生成 "+esc(p.generated||"")+" · 分层=三轮里涨过 3 倍的次数";
+  var defs=[["all","全部 "+((p.detail||[]).length)],["t3","三轮 "+((p.thrice||[]).length)],
+    ["t2","两轮 "+((p.twice||[]).length)],["t1","一轮 "+((p.once||[]).length)],["t0","从未 "+((p.never||[]).length)]];
+  var h="";
+  defs.forEach(function(d){h+='<button class="chip'+(F===d[0]?" on":"")+'" onclick="setF(\''+d[0]+'\')">'+esc(d[1])+'</button>';});
+  document.getElementById("chips").innerHTML=h;
+}
+function setF(f){F=f;build();render();try{if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.HapticFeedback)
+  window.Telegram.WebApp.HapticFeedback.impactOccurred("light");}catch(e){}}
+var MAP={t3:"thrice",t2:"twice",t1:"once",t0:"never"};
+function render(){
+  var p=B.pool||{},det=p.detail||[];
+  if(F!=="all"){var keep={};(p[MAP[F]]||[]).forEach(function(c){keep[c]=1;});det=det.filter(function(r){return keep[r.coin];});}
+  var mc={};(B.mcap||[]).forEach(function(r){mc[r.sym]=r.mcap;});
+  var h="";
+  if(!det.length){document.getElementById("list").innerHTML='<div class="empty">这一层没有币</div>';return;}
+  det.forEach(function(r){
+    var tags=(B.cats||{})[r.coin]||[];
+    h+='<div class="row"><div class="hd"><span class="sym">'+esc(r.coin)+'</span>'
+      +'<span class="def def-'+esc(r.def||"")+'">'+esc(r.def||"—")+'</span>'
+      +'<span class="mc">'+(mc[r.coin]!=null?mc[r.coin]+" 亿$":"—")+'</span></div>'
+      +'<div class="cyc"><span>17轮 <b>'+num(r.c1)+'</b></span><span>21轮 <b>'+num(r.c2)+'</b></span>'
+      +'<span>24轮 <b>'+num(r.c3)+'</b></span><span>≥3x <b>'+(r.ge3x||0)+'</b></span><span>≥10x <b>'+(r.ge10x||0)+'</b></span></div>'
+      +(tags.length?'<div class="tags">'+esc(tags.join(" · "))+'</div>':'')+'</div>';
+  });
+  document.getElementById("list").innerHTML=h;
+}
+try{var tg=window.Telegram&&window.Telegram.WebApp;if(tg){tg.ready&&tg.ready();tg.BackButton&&tg.BackButton.show();
+  tg.BackButton&&(tg.BackButton.onClick=function(){location.href="index.html";});}}catch(e){}
+(function(){var b=document.getElementById("fback");if(window.top===window){b.style.display="flex";}
+  b.onclick=function(){location.href="index.html";};})();
+load();
+</script>
+</body>
+</html>
