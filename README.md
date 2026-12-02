@@ -30,6 +30,8 @@
 
 ## 高清背景的实现方式
 
+![原版与超分对比](docs/hd_compare.png)
+
 地图 SWF 的背景是 `DefineBitsLossless` / `DefineBitsTag` 位图，通过 shape 的
 bitmap fill 贴到 800×600 的舞台区域。处理流程：
 
