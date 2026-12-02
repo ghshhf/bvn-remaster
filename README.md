@@ -27,6 +27,7 @@
 - `BleachVsNaruto-TagAssets/` — 上游开源素材
 - `bvn_oc_assets/` — 生成的原创角色头像与高清背景
 - `sr_pipeline/` — 背景超分与界面中文化工具链
+- `docs/GAMEPLAY.md` — 玩法、配置项与原创角色说明
 
 ## 高清背景的实现方式
 
