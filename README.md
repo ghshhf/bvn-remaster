@@ -11,12 +11,24 @@
 | `generated/sdcpp_test/` | sdcpp 引擎测试输出 |
 | `generated/sd_out/` | D:\de\sd-out 早期输出 |
 | `generated/douyin/` | 抖音封面／排版相关输出 |
+| `phone/` | 从手机（Redmi K60）提取的第一批 50 张二次元角色图 |
+| `phone_new/` | 第二批 17 张二次元图（含椰羊、阿尼亚、猫娘等） |
+| `phone_videos/` | 从手机提取的 2 个动漫视频（智乃·小小服务生、狗妈6） |
 
 ## 统计
 
-- 图片总数：91 张（已清除调试废片）
-- 总大小：约 63 MB
-- 格式：PNG / JPG / WEBP
+- 图片总数：158 张（91 张本地生成 + 67 张手机收集，已清除现实照片和调试废片）
+- 视频：2 个（约 17 MB）
+- 总大小：约 136 MB
+- 格式：PNG / JPG / WEBP / MP4
+
+## 来源说明
+
+`phone/` 与 `phone_new/` 是主人过去收集的第二方素材（非本机制作），统一归档便于检索复用；现实照片不入库。
+
+## 游戏立绘
+
+`anime_card_game` 的 12 名角色立绘取自 `phone/`，按编号匹配属性气质，已安装到 `game/assets/portraits/`。
 
 ## 生图环境
 
