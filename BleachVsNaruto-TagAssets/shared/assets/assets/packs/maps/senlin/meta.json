@@ -1,0 +1,13 @@
+{
+  "pack"    : "senlin",
+  "kind"    : "map",
+  "id"      : "senlin",
+  "language": {
+    "zh-CN": {
+      "name": "森林"
+    }
+  },
+  "file"    : "senlin.swf",
+  "img"     : "senlin.png",
+  "bgm"     : "wind.mp3"
+}

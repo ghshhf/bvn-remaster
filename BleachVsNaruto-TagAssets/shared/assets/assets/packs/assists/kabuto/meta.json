@@ -1,0 +1,24 @@
+{
+  "pack"    : "kabuto",
+  "kind"    : "assist",
+  "file"    : "kabuto.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "kabuto": "药师·兜"
+      }
+    }
+  },
+  "variants": [{
+    "id"        : "kabuto",
+    "comic_type": 1,
+    "faces"     : {
+      "face"    : "kabuto.png",
+      "face_big": "kabuto_b.png"
+    },
+    "hasWarning": true
+  }]
+}

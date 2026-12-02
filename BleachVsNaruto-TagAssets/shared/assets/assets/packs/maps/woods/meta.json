@@ -1,0 +1,13 @@
+{
+  "pack"    : "woods",
+  "kind"    : "map",
+  "id"      : "woods",
+  "language": {
+    "zh-CN": {
+      "name": "树林"
+    }
+  },
+  "file"    : "woods.swf",
+  "img"     : "woods.png",
+  "bgm"     : "wind.mp3"
+}

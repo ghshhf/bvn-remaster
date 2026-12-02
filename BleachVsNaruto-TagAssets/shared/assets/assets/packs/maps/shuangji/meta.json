@@ -1,0 +1,13 @@
+{
+  "pack"    : "shuangji",
+  "kind"    : "map",
+  "id"      : "shuangji",
+  "language": {
+    "zh-CN": {
+      "name": "双极"
+    }
+  },
+  "file"    : "shuangji.swf",
+  "img"     : "shuangji.png",
+  "bgm"     : "wind.mp3"
+}

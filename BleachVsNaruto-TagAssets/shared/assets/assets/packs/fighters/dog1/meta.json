@@ -1,0 +1,21 @@
+{
+  "pack"    : "dog1",
+  "kind"    : "fighter",
+  "file"    : "dog1.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "xb_dog1": "狗1"
+      }
+    }
+  },
+  "variants": [{
+    "id"         : "xb_dog1",
+    "comic_type" : 1,
+    "start_frame": 1,
+    "hasWarning" : true
+  }]
+}

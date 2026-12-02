@@ -1,0 +1,24 @@
+{
+  "pack"    : "renji",
+  "kind"    : "assist",
+  "file"    : "renji.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "renji": "阿散井·恋次"
+      }
+    }
+  },
+  "variants": [{
+    "id"        : "renji",
+    "comic_type": 1,
+    "faces"     : {
+      "face"    : "renji.png",
+      "face_big": "renji_b.png"
+    },
+    "hasWarning": true
+  }]
+}

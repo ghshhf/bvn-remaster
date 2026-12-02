@@ -1,0 +1,21 @@
+{
+  "pack"    : "random_naruto",
+  "kind"    : "fighter",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "random_naruto": "随机选择 火影"
+      }
+    }
+  },
+  "variants": [{
+    "id"        : "random_naruto",
+    "comic_type": 1,
+    "faces"     : {
+      "face": "random_naruto.png"
+    }
+  }]
+}

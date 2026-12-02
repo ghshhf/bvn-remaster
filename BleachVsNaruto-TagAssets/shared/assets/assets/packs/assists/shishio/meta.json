@@ -1,0 +1,24 @@
+{
+  "pack"    : "shishio",
+  "kind"    : "assist",
+  "file"    : "shishio.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "shishio": "志志雄·真实"
+      }
+    }
+  },
+  "variants": [{
+    "id"        : "shishio",
+    "comic_type": 1,
+    "faces"     : {
+      "face"    : "shishio.png",
+      "face_big": "shishio_b.png"
+    },
+    "hasWarning": true
+  }]
+}

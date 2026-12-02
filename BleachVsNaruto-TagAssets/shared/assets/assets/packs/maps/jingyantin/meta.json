@@ -1,0 +1,13 @@
+{
+  "pack"    : "jingyantin",
+  "kind"    : "map",
+  "id"      : "jingyantin",
+  "language": {
+    "zh-CN": {
+      "name": "静涎亭"
+    }
+  },
+  "file"    : "jingyantin.swf",
+  "img"     : "jingyantin.png",
+  "bgm"     : "wind.mp3"
+}

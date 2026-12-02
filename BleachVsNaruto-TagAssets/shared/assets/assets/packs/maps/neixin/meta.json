@@ -1,0 +1,13 @@
+{
+  "pack"    : "neixin",
+  "kind"    : "map",
+  "id"      : "neixin",
+  "language": {
+    "zh-CN": {
+      "name": "内心世界"
+    }
+  },
+  "file"    : "neixin.swf",
+  "img"     : "neixin.png",
+  "bgm"     : "wind.mp3"
+}

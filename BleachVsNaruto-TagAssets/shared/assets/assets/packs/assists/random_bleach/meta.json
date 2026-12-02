@@ -1,0 +1,21 @@
+{
+  "pack"    : "random_bleach",
+  "kind"    : "assist",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "random_bleach": "随机选择 死神"
+      }
+    }
+  },
+  "variants": [{
+    "id"        : "random_bleach",
+    "comic_type": -1,
+    "faces"     : {
+      "face": "random_bleach.png"
+    }
+  }]
+}

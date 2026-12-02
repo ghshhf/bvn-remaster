@@ -1,0 +1,36 @@
+{
+  "pack"    : "pain_old",
+  "kind"    : "fighter",
+  "file"    : "pain_old.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "pain_old": "[旧版] 佩恩"
+      },
+      "says": {
+        "pain_old": [
+          "……"
+        ]
+      }
+    }
+  },
+  "variants": [{
+    "id"         : "pain_old",
+    "comic_type" : 1,
+    "start_frame": 1,
+    "faces"      : {
+      "face"    : "pain_old.png",
+      "face_big": "pain_old_b.png",
+      "face_bar": "pain_old_m.png",
+      "face_win": "pain_old_w.png"
+    },
+    "bgm"        : {
+      "url" : "narutoboss.mp3",
+      "rate": 70
+    },
+    "hasWarning" : true
+  }]
+}

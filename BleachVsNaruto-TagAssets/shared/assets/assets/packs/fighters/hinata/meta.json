@@ -1,0 +1,38 @@
+{
+  "pack"    : "hinata",
+  "kind"    : "fighter",
+  "file"    : "hinata.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "hinata": "日向·雏田"
+      },
+      "says": {
+        "hinata": [
+          "在喜欢的人面前，我可不能……丢脸啊……",
+          "永不放弃，这就是我的忍道。|有话就直说，这也是我的忍道。",
+          "人不是十全十美的……所以……|一个人因为遭遇失败，才会拥有从那里再站起来的强悍。"
+        ]
+      }
+    }
+  },
+  "variants": [{
+    "id"         : "hinata",
+    "comic_type" : 1,
+    "start_frame": 1,
+    "faces"      : {
+      "face"    : "hinata.png",
+      "face_big": "hinata_b.png",
+      "face_bar": "hinata_m.png",
+      "face_win": "hinata_w.png"
+    },
+    "bgm"        : {
+      "url" : "naruto.mp3",
+      "rate": 70
+    },
+    "hasWarning" : true
+  }]
+}

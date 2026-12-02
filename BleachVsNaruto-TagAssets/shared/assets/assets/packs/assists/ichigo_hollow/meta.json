@@ -1,0 +1,24 @@
+{
+  "pack"    : "ichigo_hollow",
+  "kind"    : "assist",
+  "file"    : "ichigo_hollow.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "ichigo_hollow": "黑崎·一护 牛头"
+      }
+    }
+  },
+  "variants": [{
+    "id"        : "ichigo_hollow",
+    "comic_type": 0,
+    "faces"     : {
+      "face"    : "ichigo_hollow.png",
+      "face_big": "ichigo_hollow_b.png"
+    },
+    "hasWarning": true
+  }]
+}

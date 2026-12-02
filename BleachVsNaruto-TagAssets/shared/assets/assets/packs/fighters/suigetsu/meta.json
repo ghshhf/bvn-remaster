@@ -1,0 +1,38 @@
+{
+  "pack"    : "suigetsu",
+  "kind"    : "fighter",
+  "file"    : "suigetsu.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "suigetsu": "鬼灯·水月"
+      },
+      "says": {
+        "suigetsu": [
+          "你想保护的并不是我想保护的",
+          "真是丢人，你应该能呼吸的",
+          "我有想要守护的东西"
+        ]
+      }
+    }
+  },
+  "variants": [{
+    "id"         : "suigetsu",
+    "comic_type" : 1,
+    "start_frame": 1,
+    "faces"      : {
+      "face"    : "suigetsu.png",
+      "face_big": "suigetsu_b.png",
+      "face_bar": "suigetsu_m.png",
+      "face_win": "suigetsu_w.png"
+    },
+    "bgm"        : {
+      "url" : "naruto.mp3",
+      "rate": 70
+    },
+    "hasWarning" : true
+  }]
+}

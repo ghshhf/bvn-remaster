@@ -1,0 +1,13 @@
+{
+  "pack"    : "zoulang",
+  "kind"    : "map",
+  "id"      : "zoulang",
+  "language": {
+    "zh-CN": {
+      "name": "十三番队"
+    }
+  },
+  "file"    : "zoulang.swf",
+  "img"     : "zoulang.png",
+  "bgm"     : "village.mp3"
+}

@@ -1,0 +1,13 @@
+{
+  "pack"    : "wuyingcun",
+  "kind"    : "map",
+  "id"      : "wuyingcun",
+  "language": {
+    "zh-CN": {
+      "name": "水影村"
+    }
+  },
+  "file"    : "wuyingcun.swf",
+  "img"     : "wuyingcun.png",
+  "bgm"     : "village.mp3"
+}

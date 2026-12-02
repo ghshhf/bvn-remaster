@@ -1,0 +1,24 @@
+{
+  "pack"    : "naruto",
+  "kind"    : "assist",
+  "file"    : "naruto.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "naruto": "漩涡·鸣人"
+      }
+    }
+  },
+  "variants": [{
+    "id"        : "naruto",
+    "comic_type": 1,
+    "faces"     : {
+      "face"    : "naruto.png",
+      "face_big": "naruto_b.png"
+    },
+    "hasWarning": true
+  }]
+}

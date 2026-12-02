@@ -1,0 +1,59 @@
+{
+  "pack"    : "naruto_hermit",
+  "kind"    : "fighter",
+  "file"    : "naruto_hermit.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "naruto_hermit": "漩涡·鸣人 仙人",
+        "naruto_kurama": "漩涡·鸣人 九尾"
+      },
+      "says": {
+        "naruto_hermit": [
+          "只要你变成全村人都认可的最棒忍者，|你就可以把火影这个名字抢过来！",
+          "我是绝对不会放弃的，因为这就是我的忍道！",
+          "好！我决定了,我要走一条属于我自己的忍道,|朝着绝对不让自己后悔的道路一直大步的走下去！"
+        ],
+        "naruto_kurama": [
+          "只要你变成全村人都认可的最棒忍者，|你就可以把火影这个名字抢过来！",
+          "我是绝对不会放弃的，因为这就是我的忍道！",
+          "好！我决定了,我要走一条属于我自己的忍道,|朝着绝对不让自己后悔的道路一直大步的走下去！"
+        ]
+      }
+    }
+  },
+  "variants": [{
+    "id"         : "naruto_hermit",
+    "comic_type" : 1,
+    "start_frame": 1,
+    "faces"      : {
+      "face"    : "naruto_hermit.png",
+      "face_big": "naruto_hermit_b.png",
+      "face_bar": "naruto_hermit_m.png",
+      "face_win": "naruto_hermit_w.png"
+    },
+    "bgm"        : {
+      "url" : "character/naruto.mp3",
+      "rate": 70
+    },
+    "hasWarning" : true
+  }, {
+    "id"         : "naruto_kurama",
+    "comic_type" : 1,
+    "start_frame": 2,
+    "faces"      : {
+      "face"    : "naruto_kurama.png",
+      "face_big": "naruto_kurama_b.png",
+      "face_bar": "naruto_kurama_m.png",
+      "face_win": "naruto_kurama_w.png"
+    },
+    "bgm"        : {
+      "url" : "narutoboss.mp3",
+      "rate": 90
+    },
+    "hasWarning" : true
+  }]
+}

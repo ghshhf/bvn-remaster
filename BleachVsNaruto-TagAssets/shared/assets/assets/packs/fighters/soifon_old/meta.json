@@ -1,0 +1,37 @@
+{
+  "pack"    : "soifon_old",
+  "kind"    : "fighter",
+  "file"    : "soifon_old.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "soifon_old": "[旧版] 碎蜂"
+      },
+      "says": {
+        "soifon_old": [
+          "你的影子就像是……毫无目的的毒针一样……将我的去路给缝死。",
+          "你的光芒就像是……轻柔地打在水塔的雷一般……断绝了我的生命之源。"
+        ]
+      }
+    }
+  },
+  "variants": [{
+    "id"         : "soifon_old",
+    "comic_type" : 0,
+    "start_frame": 1,
+    "faces"      : {
+      "face"    : "soifon_old.png",
+      "face_big": "soifon_b.png",
+      "face_bar": "soifon_m.png",
+      "face_win": "soifon_w.png"
+    },
+    "bgm"        : {
+      "url" : "bleach.mp3",
+      "rate": 70
+    },
+    "hasWarning" : true
+  }]
+}

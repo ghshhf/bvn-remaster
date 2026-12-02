@@ -1,0 +1,13 @@
+{
+  "pack"    : "jianchang",
+  "kind"    : "map",
+  "id"      : "jianchang",
+  "language": {
+    "zh-CN": {
+      "name": "斩魂刀冢"
+    }
+  },
+  "file"    : "jianchang.swf",
+  "img"     : "jianchang.png",
+  "bgm"     : "wind.mp3"
+}

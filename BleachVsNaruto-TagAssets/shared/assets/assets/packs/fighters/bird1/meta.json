@@ -1,0 +1,21 @@
+{
+  "pack"    : "bird1",
+  "kind"    : "fighter",
+  "file"    : "bird1.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "xb_bird1": "鸟1"
+      }
+    }
+  },
+  "variants": [{
+    "id"         : "xb_bird1",
+    "comic_type" : 1,
+    "start_frame": 1,
+    "hasWarning" : true
+  }]
+}

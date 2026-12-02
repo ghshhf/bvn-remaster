@@ -1,0 +1,40 @@
+{
+  "pack"    : "gin",
+  "kind"    : "fighter",
+  "file"    : "gin.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "gin": "市丸·银"
+      },
+      "says": {
+        "gin": [
+          "我无话可说！",
+          "对不起，蓝染队长。",
+          "我们伸开双臂，拨开云层，直冲天际。|虽然到了火星和月亮，但仍触不到真相。",
+          "会拿美丽比喻成爱的人，都是不知道爱情真相的人；|会把丑陋比喻成爱的人，都是熟知爱的骄傲者。",
+          "真没办法……"
+        ]
+      }
+    }
+  },
+  "variants": [{
+    "id"         : "gin",
+    "comic_type" : 0,
+    "start_frame": 1,
+    "faces"      : {
+      "face"    : "gin.png",
+      "face_big": "gin_b.png",
+      "face_bar": "gin_m.png",
+      "face_win": "gin_w.png"
+    },
+    "bgm"        : {
+      "url" : "bleach.mp3",
+      "rate": 70
+    },
+    "hasWarning" : true
+  }]
+}

@@ -1,0 +1,38 @@
+{
+  "pack"    : "yoruichi",
+  "kind"    : "fighter",
+  "file"    : "yoruichi.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "yoruichi": "四枫院·夜一"
+      },
+      "says": {
+        "yoruichi": [
+          "要是输了，就再也回不来了。",
+          "你认为这种程度的瞬步就能抓住我吗？|想追我的话尽管来追好了，|瞬神夜一的速度，还不是你们的程度能够追得上的。",
+          "别把人看的太扁了，|我的确是舍弃了军团长之名了，|但我可不记得我把另一个名字也给舍弃了。"
+        ]
+      }
+    }
+  },
+  "variants": [{
+    "id"         : "yoruichi",
+    "comic_type" : 0,
+    "start_frame": 1,
+    "faces"      : {
+      "face"    : "yoruichi.png",
+      "face_big": "yoruichi_b.png",
+      "face_bar": "yoruichi_m.png",
+      "face_win": "yoruichi_w.png"
+    },
+    "bgm"        : {
+      "url" : "bleach.mp3",
+      "rate": 70
+    },
+    "hasWarning" : true
+  }]
+}

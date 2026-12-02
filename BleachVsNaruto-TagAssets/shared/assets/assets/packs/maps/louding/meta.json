@@ -1,0 +1,13 @@
+{
+  "pack"    : "louding",
+  "kind"    : "map",
+  "id"      : "louding",
+  "language": {
+    "zh-CN": {
+      "name": "楼顶"
+    }
+  },
+  "file"    : "louding.swf",
+  "img"     : "louding.png",
+  "bgm"     : "wind.mp3"
+}

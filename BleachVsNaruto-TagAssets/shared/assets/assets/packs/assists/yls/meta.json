@@ -1,0 +1,24 @@
+{
+  "pack"    : "yls",
+  "kind"    : "assist",
+  "file"    : "yls.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "yls": "千手·扉间"
+      }
+    }
+  },
+  "variants": [{
+    "id"        : "yls",
+    "comic_type": 1,
+    "faces"     : {
+      "face"    : "yls.png",
+      "face_big": "yls_b.png"
+    },
+    "hasWarning": true
+  }]
+}

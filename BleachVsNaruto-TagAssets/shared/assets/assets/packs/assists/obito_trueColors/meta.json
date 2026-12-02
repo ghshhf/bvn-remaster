@@ -1,0 +1,24 @@
+{
+  "pack"    : "obito_trueColors",
+  "kind"    : "assist",
+  "file"    : "obito_trueColors.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "obito_trueColors": "宇智波·带土 真面目"
+      }
+    }
+  },
+  "variants": [{
+    "id"        : "obito_trueColors",
+    "comic_type": 1,
+    "faces"     : {
+      "face"    : "obito_trueColors.png",
+      "face_big": "obito_trueColors_b.png"
+    },
+    "hasWarning": true
+  }]
+}

@@ -1,0 +1,13 @@
+{
+  "pack"    : "muyecun",
+  "kind"    : "map",
+  "id"      : "muyecun",
+  "language": {
+    "zh-CN": {
+      "name": "木叶村"
+    }
+  },
+  "file"    : "muyecun.swf",
+  "img"     : "muyecun.png",
+  "bgm"     : "village.mp3"
+}

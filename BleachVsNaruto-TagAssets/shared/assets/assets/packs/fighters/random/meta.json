@@ -1,0 +1,21 @@
+{
+  "pack"    : "random",
+  "kind"    : "fighter",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "random": "随机选择 全人物"
+      }
+    }
+  },
+  "variants": [{
+    "id"        : "random",
+    "comic_type": -1,
+    "faces"     : {
+      "face": "random.png"
+    }
+  }]
+}

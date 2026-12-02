@@ -1,0 +1,59 @@
+{
+  "pack"    : "uryuu",
+  "kind"    : "fighter",
+  "file"    : "uryuu.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "uryuu"              : "石田·雨龙",
+        "uryuu_ginreigojiaku": "石田·雨龙 银岭弧雀"
+      },
+      "says": {
+        "uryuu"              : [
+          "我赌上灭却师的骄傲，一定要赢你！",
+          "不堪一击……",
+          "我们被彼此所吸引，像水滴一般，像行星一般；|我们对彼此排斥，像磁铁一般，像肌肤颜色一般。"
+        ],
+        "uryuu_ginreigojiaku": [
+          "我赌上灭却师的骄傲，一定要赢你！",
+          "不堪一击……",
+          "我们被彼此所吸引，像水滴一般，像行星一般；|我们对彼此排斥，像磁铁一般，像肌肤颜色一般。"
+        ]
+      }
+    }
+  },
+  "variants": [{
+    "id"         : "uryuu",
+    "comic_type" : 0,
+    "start_frame": 1,
+    "faces"      : {
+      "face"    : "uryuu.png",
+      "face_big": "uryuu_b.png",
+      "face_bar": "uryuu_m.png",
+      "face_win": "uryuu_w.png"
+    },
+    "bgm"        : {
+      "url" : "bleach.mp3",
+      "rate": 70
+    },
+    "hasWarning" : true
+  }, {
+    "id"         : "uryuu_ginreigojiaku",
+    "comic_type" : 0,
+    "start_frame": 2,
+    "faces"      : {
+      "face"    : "uryuu_ginreigojiaku.png",
+      "face_big": "uryuu_ginreigojiaku_b.png",
+      "face_bar": "uryuu_ginreigojiaku_m.png",
+      "face_win": "uryuu_ginreigojiaku_w.png"
+    },
+    "bgm"        : {
+      "url" : "bleach.mp3",
+      "rate": 70
+    },
+    "hasWarning" : true
+  }]
+}

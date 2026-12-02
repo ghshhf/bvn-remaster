@@ -1,0 +1,13 @@
+{
+  "pack"    : "snow",
+  "kind"    : "map",
+  "id"      : "snow",
+  "language": {
+    "zh-CN": {
+      "name": "雪地"
+    }
+  },
+  "file"    : "snow.swf",
+  "img"     : "snow.png",
+  "bgm"     : "wind.mp3"
+}

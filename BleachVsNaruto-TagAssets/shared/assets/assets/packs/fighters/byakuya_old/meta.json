@@ -1,0 +1,40 @@
+{
+  "pack"    : "byakuya_old",
+  "kind"    : "fighter",
+  "file"    : "byakuya_old.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "byakuya_bankai_old": "[旧版] 朽木·白哉 卍解"
+      },
+      "says": {
+        "byakuya_bankai_old": [
+          "真是迟钝啊。连倒下去都是这样。",
+          "喔……真没想到一介平民也能体会贵族的感受啊。",
+          "像你这种人，死在我的卍解之下，还早了一千年。",
+          "我们不应该流泪，那对内心来说等于是身体的败北，|那只是证明了我们拥有心这件事，根本就是多余。",
+          "不能被“心”所迷惑，因为它有时是会说谎的。"
+        ]
+      }
+    }
+  },
+  "variants": [{
+    "id"         : "byakuya_bankai_old",
+    "comic_type" : 0,
+    "start_frame": 2,
+    "faces"      : {
+      "face"    : "byakuya_bankai_old.png",
+      "face_big": "byakuya_bankai_old_b.png",
+      "face_bar": "byakuya_bankai_old_m.png",
+      "face_win": "byakuya_w.png"
+    },
+    "bgm"        : {
+      "url" : "bleach.mp3",
+      "rate": 80
+    },
+    "hasWarning" : true
+  }]
+}

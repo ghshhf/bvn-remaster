@@ -1,0 +1,59 @@
+{
+  "pack"    : "lee",
+  "kind"    : "fighter",
+  "file"    : "lee.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "lee"      : "李·洛克",
+        "lee_domen": "李·洛克 杜门"
+      },
+      "says": {
+        "lee"      : [
+          "我就是木叶美丽的苍蓝之兽——李洛克",
+          "现在就是我贯彻我的忍道的时候了！",
+          "以我要证明就算不会用体术或幻术也能成为一个了不起的忍者！"
+        ],
+        "lee_domen": [
+          "我就是木叶美丽的苍蓝之兽——李洛克",
+          "现在就是我贯彻我的忍道的时候了！",
+          "以我要证明就算不会用体术或幻术也能成为一个了不起的忍者！"
+        ]
+      }
+    }
+  },
+  "variants": [{
+    "id"         : "lee",
+    "comic_type" : 1,
+    "start_frame": 1,
+    "faces"      : {
+      "face"    : "lee.png",
+      "face_big": "lee_b.png",
+      "face_bar": "lee_m.png",
+      "face_win": "lee_w.png"
+    },
+    "bgm"        : {
+      "url" : "naruto.mp3",
+      "rate": 70
+    },
+    "hasWarning" : true
+  }, {
+    "id"         : "lee_domen",
+    "comic_type" : 1,
+    "start_frame": 2,
+    "faces"      : {
+      "face"    : "lee_domen.png",
+      "face_big": "lee_domen_b.png",
+      "face_bar": "lee_domen_m.png",
+      "face_win": "lee_w.png"
+    },
+    "bgm"        : {
+      "url" : "naruto.mp3",
+      "rate": 80
+    },
+    "hasWarning" : true
+  }]
+}

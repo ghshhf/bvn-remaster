@@ -1,0 +1,38 @@
+{
+  "pack"    : "naruto_hermit_old",
+  "kind"    : "fighter",
+  "file"    : "naruto_hermit_old.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "naruto_hermit_old": "[旧版] 漩涡·鸣人 黄金"
+      },
+      "says": {
+        "naruto_hermit_old": [
+          "只要你变成全村人都认可的最棒忍者，|你就可以把火影这个名字抢过来！",
+          "我是绝对不会放弃的，因为这就是我的忍道！",
+          "好！我决定了,我要走一条属于我自己的忍道,|朝着绝对不让自己后悔的道路一直大步的走下去！"
+        ]
+      }
+    }
+  },
+  "variants": [{
+    "id"         : "naruto_hermit_old",
+    "comic_type" : 1,
+    "start_frame": 1,
+    "faces"      : {
+      "face"    : "naruto_hermit_old.png",
+      "face_big": "naruto_hermit_old_b.png",
+      "face_bar": "naruto_hermit_old_m.png",
+      "face_win": "naruto_hermit_old_w.png"
+    },
+    "bgm"        : {
+      "url" : "character/naruto.mp3",
+      "rate": 70
+    },
+    "hasWarning" : true
+  }]
+}

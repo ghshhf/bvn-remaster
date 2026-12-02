@@ -1,0 +1,13 @@
+{
+  "pack"    : "xianshi",
+  "kind"    : "map",
+  "id"      : "xianshi",
+  "language": {
+    "zh-CN": {
+      "name": "现世"
+    }
+  },
+  "file"    : "xianshi.swf",
+  "img"     : "xianshi.png",
+  "bgm"     : "city.mp3"
+}

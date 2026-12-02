@@ -1,0 +1,38 @@
+{
+  "pack"    : "deidara_old",
+  "kind"    : "fighter",
+  "file"    : "deidara_old.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "deidara_old": "[旧版] 迪达拉"
+      },
+      "says": {
+        "deidara_old": [
+          "艺术就是爆炸！嗯。",
+          "我的忍术全都是艺术！嗯。",
+          "艺术是美丽而短暂的，消失那一瞬间 才称为美丽，嗯。"
+        ]
+      }
+    }
+  },
+  "variants": [{
+    "id"         : "deidara_old",
+    "comic_type" : 1,
+    "start_frame": 1,
+    "faces"      : {
+      "face"    : "deidara_old.png",
+      "face_big": "deidara_old_b.png",
+      "face_bar": "deidara_old_m.png",
+      "face_win": "deidara_old_w.png"
+    },
+    "bgm"        : {
+      "url" : "naruto.mp3",
+      "rate": 70
+    },
+    "hasWarning" : true
+  }]
+}

@@ -1,0 +1,13 @@
+{
+  "pack"    : "mountain",
+  "kind"    : "map",
+  "id"      : "mountain",
+  "language": {
+    "zh-CN": {
+      "name": "大山"
+    }
+  },
+  "file"    : "mountain.swf",
+  "img"     : "mountain.png",
+  "bgm"     : "wind.mp3"
+}

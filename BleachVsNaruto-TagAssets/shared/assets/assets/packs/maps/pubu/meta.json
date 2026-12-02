@@ -1,0 +1,13 @@
+{
+  "pack"    : "pubu",
+  "kind"    : "map",
+  "id"      : "pubu",
+  "language": {
+    "zh-CN": {
+      "name": "火影瀑布"
+    }
+  },
+  "file"    : "pubu.swf",
+  "img"     : "pubu.png",
+  "bgm"     : "pubu.mp3"
+}

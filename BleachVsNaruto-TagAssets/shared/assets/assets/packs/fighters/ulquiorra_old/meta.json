@@ -1,0 +1,38 @@
+{
+  "pack"    : "ulquiorra_old",
+  "kind"    : "fighter",
+  "file"    : "ulquiorra_old.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "ulquiorra_old": "[旧版] 乌尔奇奥拉·西法"
+      },
+      "says": {
+        "ulquiorra_old": [
+          "太阳已经被我们击落了。",
+          "没有什么是我看不到的。",
+          "人类，真是到最后，也出人意料的生物。"
+        ]
+      }
+    }
+  },
+  "variants": [{
+    "id"         : "ulquiorra_old",
+    "comic_type" : 0,
+    "start_frame": 1,
+    "faces"      : {
+      "face"    : "ulquiorra_old.png",
+      "face_big": "ulquiorra_old_b.png",
+      "face_bar": "ulquiorra_old_m.png",
+      "face_win": "ulquiorra_old_w.png"
+    },
+    "bgm"        : {
+      "url" : "bleachboss.mp3",
+      "rate": 90
+    },
+    "hasWarning" : true
+  }]
+}

@@ -1,0 +1,36 @@
+{
+  "pack"    : "gaara_old",
+  "kind"    : "fighter",
+  "file"    : "gaara_old.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "gaara_old": "[旧版] 我爱罗"
+      },
+      "says": {
+        "gaara_old": [
+          "就只有这样而已吗?"
+        ]
+      }
+    }
+  },
+  "variants": [{
+    "id"         : "gaara_old",
+    "comic_type" : 1,
+    "start_frame": 1,
+    "faces"      : {
+      "face"    : "gaara_old.png",
+      "face_big": "gaara_old_b.png",
+      "face_bar": "gaara_old_m.png",
+      "face_win": "gaara_old_w.png"
+    },
+    "bgm"        : {
+      "url" : "naruto.mp3",
+      "rate": 70
+    },
+    "hasWarning" : true
+  }]
+}

@@ -1,0 +1,38 @@
+{
+  "pack"    : "juggo_old",
+  "kind"    : "fighter",
+  "file"    : "juggo_old.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "juggo_old": "[旧版] 天秤·重吾"
+      },
+      "says": {
+        "juggo_old": [
+          "……",
+          "哈哈哈哈哈哈",
+          "我不会再失控了。"
+        ]
+      }
+    }
+  },
+  "variants": [{
+    "id"         : "juggo_old",
+    "comic_type" : 1,
+    "start_frame": 1,
+    "faces"      : {
+      "face"    : "juggo_old.png",
+      "face_big": "juggo_old_b.png",
+      "face_bar": "juggo_old_m.png",
+      "face_win": "juggo_old_w.png"
+    },
+    "bgm"        : {
+      "url" : "naruto.mp3",
+      "rate": 70
+    },
+    "hasWarning" : true
+  }]
+}

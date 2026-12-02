@@ -1,0 +1,13 @@
+{
+  "pack"    : "desert",
+  "kind"    : "map",
+  "id"      : "desert",
+  "language": {
+    "zh-CN": {
+      "name": "沙漠"
+    }
+  },
+  "file"    : "desert.swf",
+  "img"     : "desert.png",
+  "bgm"     : "wind.mp3"
+}

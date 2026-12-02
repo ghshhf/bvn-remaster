@@ -1,0 +1,24 @@
+{
+  "pack"    : "utakata",
+  "kind"    : "assist",
+  "file"    : "utakata.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "utakata": "泡沫"
+      }
+    }
+  },
+  "variants": [{
+    "id"        : "utakata",
+    "comic_type": 1,
+    "faces"     : {
+      "face"    : "utakata.png",
+      "face_big": "utakata_b.png"
+    },
+    "hasWarning": true
+  }]
+}

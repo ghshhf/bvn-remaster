@@ -1,0 +1,13 @@
+{
+  "pack"    : "liuhunjie",
+  "kind"    : "map",
+  "id"      : "liuhunjie",
+  "language": {
+    "zh-CN": {
+      "name": "流魂街"
+    }
+  },
+  "file"    : "liuhunjie.swf",
+  "img"     : "liuhunjie.png",
+  "bgm"     : "village.mp3"
+}

@@ -1,0 +1,13 @@
+{
+  "pack"    : "shihunjietongdao",
+  "kind"    : "map",
+  "id"      : "shihunjietongdao",
+  "language": {
+    "zh-CN": {
+      "name": "尸魂界通道"
+    }
+  },
+  "file"    : "shihunjietongdao.swf",
+  "img"     : "shihunjietongdao.png",
+  "bgm"     : "shandong.mp3"
+}

@@ -1,0 +1,21 @@
+{
+  "pack"    : "ninja_thunder1",
+  "kind"    : "fighter",
+  "file"    : "ninja_thunder1.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "xb_ninja_thunder1": "雷影小兵1"
+      }
+    }
+  },
+  "variants": [{
+    "id"         : "xb_ninja_thunder1",
+    "comic_type" : 1,
+    "start_frame": 1,
+    "hasWarning" : true
+  }]
+}

@@ -1,0 +1,13 @@
+{
+  "pack"    : "yuzhibocun",
+  "kind"    : "map",
+  "id"      : "yuzhibocun",
+  "language": {
+    "zh-CN": {
+      "name": "宇智波村"
+    }
+  },
+  "file"    : "yuzhibocun.swf",
+  "img"     : "yuzhibocun.png",
+  "bgm"     : "village.mp3"
+}

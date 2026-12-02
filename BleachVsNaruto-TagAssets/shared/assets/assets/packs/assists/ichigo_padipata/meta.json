@@ -1,0 +1,24 @@
+{
+  "pack"    : "ichigo_padipata",
+  "kind"    : "assist",
+  "file"    : "ichigo_padipata.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "ichigo_padipata": "黑崎·一护 修行"
+      }
+    }
+  },
+  "variants": [{
+    "id"        : "ichigo_padipata",
+    "comic_type": 0,
+    "faces"     : {
+      "face"    : "ichigo_padipata.png",
+      "face_big": "ichigo_padipata_b.png"
+    },
+    "hasWarning": true
+  }]
+}

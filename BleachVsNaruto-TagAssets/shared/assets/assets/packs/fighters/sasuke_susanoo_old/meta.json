@@ -1,0 +1,38 @@
+{
+  "pack"    : "sasuke_susanoo_old",
+  "kind"    : "fighter",
+  "file"    : "sasuke_susanoo_old.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "sasuke_susanoo_old": "[旧版] 宇智波·佐助 须佐能乎"
+      },
+      "says": {
+        "sasuke_susanoo_old": [
+          "羁绊太多，只会迷失自我。",
+          "孤独，不是被父母责备后难过的那种程度比得上的。",
+          "我是个复仇者，我是为复仇而生的，为了复仇我可以放弃一切。"
+        ]
+      }
+    }
+  },
+  "variants": [{
+    "id"         : "sasuke_susanoo_old",
+    "comic_type" : 1,
+    "start_frame": 1,
+    "faces"      : {
+      "face"    : "sasuke_susanoo.png",
+      "face_big": "sasuke_susanoo_old_b.png",
+      "face_bar": "sasuke_susanoo_old_m.png",
+      "face_win": "sasuke_susanoo_old_w.png"
+    },
+    "bgm"        : {
+      "url" : "character/sasuke.mp3",
+      "rate": 90
+    },
+    "hasWarning" : true
+  }]
+}

@@ -1,0 +1,24 @@
+{
+  "pack"    : "yoruichi",
+  "kind"    : "assist",
+  "file"    : "yoruichi.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "yoruichi": "四枫院·夜一"
+      }
+    }
+  },
+  "variants": [{
+    "id"        : "yoruichi",
+    "comic_type": 0,
+    "faces"     : {
+      "face"    : "yoruichi.png",
+      "face_big": "orihime_b.png"
+    },
+    "hasWarning": true
+  }]
+}

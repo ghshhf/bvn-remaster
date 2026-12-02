@@ -1,0 +1,38 @@
+{
+  "pack"    : "tensa",
+  "kind"    : "fighter",
+  "file"    : "tensa.swf",
+  "path"    : {
+    "face": "face/"
+  },
+  "language": {
+    "zh-CN": {
+      "name": {
+        "tensa": "天锁斩月"
+      },
+      "says": {
+        "tensa": [
+          "你想保护的并不是我想保护的",
+          "真是丢人，你应该能呼吸的",
+          "我有想要守护的东西"
+        ]
+      }
+    }
+  },
+  "variants": [{
+    "id"         : "tensa",
+    "comic_type" : 0,
+    "start_frame": 1,
+    "faces"      : {
+      "face"    : "tensa.png",
+      "face_big": "tensa_b.png",
+      "face_bar": "tensa_m.png",
+      "face_win": "tensa_w.png"
+    },
+    "bgm"        : {
+      "url" : "character/ichigo.mp3",
+      "rate": 70
+    },
+    "hasWarning" : true
+  }]
+}
