@@ -154,7 +154,7 @@ public class MenuBtn extends EventDispatcher {
 
     public function removeAllEventListener():void {
         for (var i:String in _listeners) {
-            ui.removeEventListener(i, _listeners[i]);
+            ui.removeEventListener(i, selfHandler);
         }
         _listeners = {};
     }

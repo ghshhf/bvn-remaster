@@ -194,11 +194,11 @@ public class FighterAILogicBase {
         var breakHitVOs:Vector.<HitVO> = _fighter.getCtrler().hitModel.getHitVOLike(hitId);
         for each(var i:HitVO in breakHitVOs) {
             if (i.hurtType == 1) {
-                _breakActCache[hitId] = true;
+                _hitDownActCache[hitId] = true;
                 return true;
             }
         }
-        _breakActCache[hitId] = false;
+        _hitDownActCache[hitId] = false;
         return false;
     }
 

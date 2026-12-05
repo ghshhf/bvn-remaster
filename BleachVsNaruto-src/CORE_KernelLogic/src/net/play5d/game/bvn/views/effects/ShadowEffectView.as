@@ -115,7 +115,7 @@ public class ShadowEffectView {
             }
         }
 
-        for (var i:int; i < _bps.length; i++) {
+        for (var i:int = _bps.length - 1; i >= 0; i--) {
             var bp:Bitmap = _bps[i];
             bp.alpha -= _alphaLoss;
             if (bp.alpha <= 0) {

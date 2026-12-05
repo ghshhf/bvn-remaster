@@ -397,7 +397,7 @@ public class FightUI implements IGameUI {
 
         EffectCtrl.I.bgBlurEnabled = false;
 
-        EffectCtrl.I.shake(5, 0, 1.5);
+        EffectCtrl.I.shake(5, 0, 1500);
         SoundCtrl.I.playSwcSound(snd_over_hit);
 
         setTimeout(playKO2, 500);
@@ -571,7 +571,7 @@ public class FightUI implements IGameUI {
             pos.y = 60;
         }
         if (pos.y > GameConfig.GAME_SIZE.y - 5) {
-            pos.x = GameConfig.GAME_SIZE.x - 5;
+            pos.y = GameConfig.GAME_SIZE.y - 5;
         }
         return pos;
     }

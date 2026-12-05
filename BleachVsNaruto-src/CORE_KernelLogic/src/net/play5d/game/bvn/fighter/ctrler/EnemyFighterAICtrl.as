@@ -74,6 +74,8 @@ public class EnemyFighterAICtrl implements IFighterActionCtrl {
             _following = false;
             _attack    = false;
             _zhao      = false;
+            _moveLeft  = _moveRight = false;
+            _jump      = _jumpDown   = false;
             return;
         }
 
@@ -225,6 +227,8 @@ public class EnemyFighterAICtrl implements IFighterActionCtrl {
 
     private function renderMove():void {
         if (!_following) {
+            _moveLeft  = _moveRight = false;
+            _jump      = _jumpDown   = false;
             return;
         }
 

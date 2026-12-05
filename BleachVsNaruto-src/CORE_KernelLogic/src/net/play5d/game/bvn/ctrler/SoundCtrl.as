@@ -236,7 +236,7 @@ public class SoundCtrl {
             if (progress != null) {
                 var cur:Number = sndLen - urls.length - 1 + v;
                 var p:Number   = cur / sndLen;
-                progress(v);
+                progress(p);
             }
         }
 

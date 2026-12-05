@@ -48,7 +48,11 @@ public class AssisterModel {
     }
 
     public function getAssister(id:String, clone:Boolean = false):FighterVO {
-        return _assisterObj[id];
+        var fv:FighterVO = _assisterObj[id];
+        if (!fv) {
+            return null;
+        }
+        return clone ? fv.clone() as FighterVO : fv;
     }
 
 //    public function initByXML(xml:XML):void {

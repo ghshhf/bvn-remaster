@@ -269,7 +269,7 @@ public class FighterEffectCtrl {
         var mc:MovieClip = fighter.getMC().getChildByName(mcName) as MovieClip;
         if (!mc) {
             fighter.setAnimateFrameOut(function():void {
-                addFollowEffect(mcName);
+                addFollowEffect(mcName, isUnderBody);
             }, 1);
 
             return;

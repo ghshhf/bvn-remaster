@@ -743,6 +743,8 @@ public class FighterAILogic extends FighterAILogicBase {
 
     private function updateSpecialSkill():void {
 
+        specialSkill = false;
+
         if (_fighter.actionState == FighterActionState.HURT_ING) {
 
             if (_fighter.hp > _fighter.hpMax * 0.6) {
@@ -774,6 +776,8 @@ public class FighterAILogic extends FighterAILogicBase {
 
     private function updateGhostStep():void {
 
+        ghostStep = false;
+
         var dis:Point = getTargetDistance(_target);
 
         if (dis.x > 80 || dis.y > 80) {
@@ -804,7 +808,8 @@ public class FighterAILogic extends FighterAILogicBase {
             ghostJump = false;
         }
 
-        if (_target.y - _fighter.y < 80 && _target.y - _fighter.y > 100) {
+        // fix: original condition (dy<80 && dy>100) is always false, so ghost jump down never fired.
+        if (_target.y - _fighter.y > 80 && _target.y - _fighter.y < 100) {
             var ghostDwonObj:Object                   = beginRateObj();
             ghostDwonObj.defult                       = R0;
             ghostDwonObj[FighterActionState.HURT_ING] = R_GS_D;

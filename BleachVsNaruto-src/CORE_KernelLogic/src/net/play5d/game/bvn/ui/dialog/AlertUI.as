@@ -21,7 +21,6 @@ public class AlertUI extends MusouConfrimUI {
 
     public function AlertUI() {
         super();
-        build();
     }
 
     protected override function build():void {

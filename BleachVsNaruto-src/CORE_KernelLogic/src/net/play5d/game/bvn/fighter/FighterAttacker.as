@@ -303,10 +303,10 @@ public class FighterAttacker extends BaseGameSprite {
                 if (rangeY) {
                     var yDis:Number = ty - _owner.y;
                     if (yDis < rangeY.x) {
-                        ty = target.y + rangeY.x;
+                        ty = _owner.y + rangeY.x;
                     }
                     if (yDis > rangeY.y) {
-                        ty = target.y + rangeY.y;
+                        ty = _owner.y + rangeY.y;
                     }
                 }
                 _y = ty;

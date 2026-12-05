@@ -205,7 +205,7 @@ public class TouchUtils {
         var p1:TouchPoint = _twoFingerMap.getItemByIndex(0);
         var p2:TouchPoint = _twoFingerMap.getItemByIndex(1);
 
-        if (!p1.target || !_callTwoBackMap[p1]) {
+        if (!p1.target || !_callTwoBackMap[p1.target]) {
             _stage.removeEventListener(TouchEvent.TOUCH_MOVE, stageTwoFingerHandler);
             _stage.removeEventListener(TouchEvent.TOUCH_END, stageTwoFingerHandler);
 
@@ -214,7 +214,7 @@ public class TouchUtils {
             return;
         }
 
-        var tc:TouchTwoCallBack = _twoFingerMap[p1.target];
+        var tc:TouchTwoCallBack = _callTwoBackMap[p1.target];
 
         if (e.type == TouchEvent.TOUCH_END) {
             _twoFingerMap.removeItemById(e.touchPointID);

@@ -123,12 +123,10 @@ public class MusouUI implements IGameUI {
     }
 
     public function updateBossHp():void {
-        for each(var f:FighterMain in _bosses) {
+        for (var i:int = _bosses.length - 1; i >= 0; i--) {
+            var f:FighterMain = _bosses[i];
             if (!f.isAlive || !f.getActive()) {
-                var index:int = _bosses.indexOf(f);
-                if (index != -1) {
-                    _bosses.splice(index, 1);
-                }
+                _bosses.splice(i, 1);
             }
         }
 

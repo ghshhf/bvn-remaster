@@ -238,6 +238,7 @@ public class EffectBlackBackHandler {
             _blackBack.fadOut();
             GameCtrl.I.setRenderHit(true);
             _gameStage.getMap().setVisible(true);
+            _gameStage.setVisibleByClass(BitmapFilterView, true);
         }
     }
 

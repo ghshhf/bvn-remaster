@@ -91,9 +91,8 @@ public class FighterKeyCtrl implements IFighterActionCtrl {
 
     public function dash():Boolean {
         return GameInputer.dash(inputType, _justDown) &&
-               !(
-                       GameInputer.up(inputType, 0) , GameInputer.down(inputType, 0)
-               );
+               !GameInputer.up(inputType, 0) &&
+               !GameInputer.down(inputType, 0);
     }
 
     public function dashJump():Boolean {

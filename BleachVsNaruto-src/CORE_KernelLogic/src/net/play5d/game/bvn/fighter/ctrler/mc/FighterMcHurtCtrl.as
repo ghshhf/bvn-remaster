@@ -836,6 +836,9 @@ public class FighterMcHurtCtrl {
      */
     private function doBreakDefense(hitvo:HitVO, hitRect:Rectangle):void {
         _fighter.loseHp(hitvo.getDamage() * 0.1);
+        if (_fighter.isAlive && GameLogic.checkFighterDie(_fighter)) {
+            _fighter.die();
+        }
 
         if (hitvo.hurtType == 0) {
             _beHitGap = GameConfig.BREAK_DEF_GAP_FRAME;

@@ -39,6 +39,9 @@ public class MusouPlayerData implements ISaveData {
     private var _currentAreaId:String                   = 'p1';
 
     public function init():void {
+        if (_fighterData.length > 0) {
+            return;
+        }
         initMap();
 
         _money.setValue(3000);
